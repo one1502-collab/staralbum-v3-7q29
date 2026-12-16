@@ -368,7 +368,9 @@ function openPhoto(i){
  document.querySelector('figure').animate([{opacity:.1,transform:'scale(.54)'},{opacity:1,transform:'scale(1)'}],{duration:360,easing:'ease-out'})
 }
 $('prev').onclick=()=>openPhoto(focus-1);$('next').onclick=()=>openPhoto(focus+1);$('close').onclick=()=>dialog.close()
-dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+let backdropPress=false
+dialog.onpointerdown=e=>{backdropPress=e.target===dialog}
+dialog.onclick=e=>{if(backdropPress&&e.target===dialog)dialog.close();backdropPress=false}
 let finger
 $('photo').onpointerdown=e=>{finger=e.clientX;e.target.setPointerCapture(e.pointerId)}
 $('photo').ondragstart=e=>e.preventDefault()
