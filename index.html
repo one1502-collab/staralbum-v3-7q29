@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>拾光 · 圣诞星册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020503;color:#fff3cf;font:14px "Microsoft YaHei",sans-serif;overflow:hidden;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button,label{cursor:pointer;font:inherit;color:inherit;background:none;border:0;transition:.25s}
+button:hover,label:hover{color:white;background:#efd49820}button:focus-visible,label:focus-within{outline:1px solid gold}
+header,aside,main,footer,nav,section,dialog,#tip,#camera{position:fixed}
+header{left:4%;top:max(22px,env(safe-area-inset-top));font:17px Georgia,serif;letter-spacing:4px;color:#e6cb8c}
+aside{top:max(17px,env(safe-area-inset-top));right:3%;display:flex;gap:6px}
+aside button,section button,label,dialog button{background:#07150dbd;border:1px solid #c8b06f49;padding:9px 14px;border-radius:22px;font-size:12px;letter-spacing:1px}
+main{left:6%;top:33%;pointer-events:none;text-shadow:0 2px 8px black}
+h1{font:normal clamp(26px,2.5vw,48px)/1.55 Georgia,"Songti SC",SimSun,serif;letter-spacing:.08em;margin:12px 0 20px}
+small{color:#d9bb7c;font:10px Georgia;letter-spacing:3px}
+main div{font-size:12px;color:#dbcda9;letter-spacing:2px}
+label{display:inline-block;pointer-events:auto;background:linear-gradient(115deg,#f9eac3,#cfa861);color:#251901;margin-top:28px;padding:11px 19px}
+label:hover{background:#fff0cc;color:black}
+footer{bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#caption{font:16px SimSun,serif;letter-spacing:4px;margin:8px 0 14px;text-shadow:0 1px 6px black}
+nav{position:static;display:flex;border-radius:20px;padding:5px;background:#06170fed;border:1px solid #c89a412e;box-shadow:0 6px 36px #0008}
+nav button{width:min(21vw,92px);padding:8px 0;font-size:12px;color:#ddd8bf;border-radius:15px}
+nav svg{display:block;margin:0 auto 5px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-pressed=true]{color:#ffe49e;background:linear-gradient(135deg,#6d632d77,#b7974630);box-shadow:inset 0 0 0 1px #e3c26c44}
+#tip{left:50%;top:12%;transform:translateX(-50%);font-size:13px;background:#06120df0;border-radius:22px;padding:10px 18px;width:max-content;max-width:90%;pointer-events:none;z-index:4}
+section{right:3%;top:68px;width:255px;padding:19px;border-radius:18px;background:#06140df7;border:1px solid #dec58636;line-height:2;max-height:72vh;overflow:auto}
+input[type=range]{width:100%;accent-color:#d7bd7a}section p{font-size:12px;color:#c3cbbb}section button{margin-top:8px}
+#camera{bottom:18px;right:18px;width:155px;transform:scaleX(-1);border-radius:14px;pointer-events:none}
+#album{display:none}
+dialog{inset:0;background:none;border:none;margin:auto;padding:28px;overflow:visible;color:#fff2ca;outline:none;max-width:100vw}
+dialog::backdrop{background:#03000c52}
+figure{margin:0;padding:5px;background:linear-gradient(130deg,#8e622a,#ffe6a0,#9a662f,#fff1c5,#82501c);box-shadow:0 0 50px #ffaa3544,0 0 0 2px #e7bf6d;border:2px solid #4f310e;position:relative}
+figure:before,figure:after{content:'✦';position:absolute;top:-13px;color:#ffd584;font-size:24px;text-shadow:0 0 5px #b02b04}
+figure:before{left:-10px}figure:after{right:-10px}
+#photo{display:block;max-width:78vw;max-height:68vh;max-height:68dvh;border:2px solid #ffebc3;touch-action:none}
+#controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:20px}#close{position:absolute;top:-22px;right:16px;font-size:18px}
+@media(max-width:920px){main{display:none}#album{display:block}header{font-size:13px;letter-spacing:1px;top:28px}aside button{padding:9px 10px;letter-spacing:0}#camera{bottom:auto;top:70px;width:82px}#caption{font-size:14px}footer{bottom:max(12px,env(safe-area-inset-bottom))}}
+@media(max-height:540px){footer small,#caption,main,header{display:none}nav button{padding:4px;width:75px}nav svg{height:15px;margin-bottom:2px}footer{bottom:6px}#photo{max-height:53vh}#album{display:block}}
+figure:before,figure:after{content:"";width:56px;height:42px;background:radial-gradient(circle at 38% 43%,#ff7561 1%,#ae0019 9%,transparent 11%),radial-gradient(circle at 56% 50%,#ee2138 3%,#8f0020 10%,transparent 11%),radial-gradient(circle at 48% 25%,#ff493f 1%,#ac0023 8%,transparent 10%),conic-gradient(from 35deg at 40% 50%,#811126,#eb1845 13%,#920527 21%,transparent 22% 48%,#850322 49%,#ee1531 59%,#830422 68%,transparent 69%);top:-21px;left:-24px;filter:drop-shadow(1px 2px 2px #20110080)}
+figure:after{left:auto;right:-24px;transform:scaleX(-1)}
+body:has(dialog[open]) main,body:has(dialog[open]) footer,body:has(dialog[open]) aside{visibility:hidden}
+#close{top:-28px;right:0;z-index:1}
+</style></head><body>
+<canvas id="scene"></canvas>
+<header>✧ 拾光星册</header>
+<aside><button id="album">换照片</button><button id="hands">手势</button><button id="settings">调节</button></aside>
+<main><small>CHRISTMAS MEMORIES</small><h1>把回忆，<br>藏进一树星光。</h1><div>拖动旋转 · 轻触金球看照片</div><label for="files">＋ 选择照片</label></main>
+<input id="files" type="file" accept="image/*" multiple hidden>
+<footer><small id="eng"></small><div id="caption"></div>
+<nav>
+<button><svg viewBox="0 0 24 24"><path d="M12 2 6 10h3l-5 5h4l-5 5h18l-5-5h4l-5-5h3zM12 20v3"/></svg>圣诞树</button>
+<button><svg viewBox="0 0 24 24"><path d="M11 3Q11 12 2 12Q11 12 11 21Q11 12 20 12Q11 12 11 3M19 1v6m-3-3h6M4 17v5m-2-2h5"/></svg>星光海</button>
+<button><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><circle cx="12" cy="13" r="5"/><path d="M12 5 7 1v6l5-2 5-4v6z"/></svg>圣诞花环</button>
+<button><svg viewBox="0 0 24 24"><path d="M12 21C-9 7 8-2 12 7 16-2 33 7 12 21Z"/></svg>爱心</button>
+</nav></footer>
+<video id="camera" muted playsinline hidden></video>
+<section hidden>星光亮度<input type="range" id="light" min="30" max="160" value="100">
+旋转速度<input type="range" id="speed" min="0" max="200" value="100">
+背景星尘<input type="range" id="density" min="10" max="160" value="100">
+<button id="reset">恢复示例照片</button> <button id="sound">音效关</button>
+<p>选中的照片仅在本次页面中显示，刷新后恢复示例。<br>握拳回到树形，张掌打开星光海，剪刀手切花环，捏合拇指与食指看照片。伸一根食指移到左右边缘翻页，伸三指切爱心。</p></section>
+<div id="tip" hidden></div>
+<dialog><button id="close" aria-label="关闭照片">×</button><figure><img id="photo" alt="星光照片"></figure><div id="controls"><button id="prev">上一张</button><span></span><button id="next">下一张</button></div></dialog>
+<script src="app.js"></script></body></html>
